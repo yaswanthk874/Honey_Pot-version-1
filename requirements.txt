@@ -1,0 +1,6 @@
+docker
+scapy
+streamlit
+pandas
+requests
+watchdog

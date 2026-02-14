@@ -1,0 +1,20 @@
+# Dockerfile.mock
+FROM python:3.9-alpine
+
+# Install basic tools to simulate services
+RUN apk add --no-cache netcat-openbsd openssh-server mariadb-client bash socat
+
+# Create a non-root user for safer execution if needed, 
+# but for a honeypot, running as root inside the container might be desired for some simulations.
+# We'll stick to root for maximum control for now.
+
+WORKDIR /app
+
+# Copy a simple script that can emulate various services
+COPY mock_service.py /app/mock_service.py
+
+# Expose a range of ports or specific ones. 
+# We'll bind specific ports at runtime using `docker run -p`.
+EXPOSE 22 80 443 3306
+
+CMD ["python", "mock_service.py"]
